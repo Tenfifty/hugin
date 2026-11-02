@@ -24,7 +24,7 @@ These live at the top level of `hugin.yaml` and may be relied on by any tool:
 | `vault_path` | path | Root of your Obsidian / notes vault |
 | `journal_path` | path | Daily journal file inside the vault |
 | `gws_bin` | string | `gws` (Google Workspace CLI) binary on PATH |
-| `gws_config_dir` | path | Optional override for `gws`'s own config |
+| `gws_config_dir` | path | `gws`'s own config dir, i.e. which Google account. When set it wins over a `GOOGLE_WORKSPACE_CLI_CONFIG_DIR` in the environment. Call `gws` through `hugin.gws.run_gws`, which applies both fields and never passes `GOOGLE_WORKSPACE_CLI_CREDENTIALS_FILE` on |
 | `archive_root` | path | Root of every tool's archive, default `~/.archive`. See "Output, archive and state" |
 
 A tool may **read** these from the merged config but must not require them

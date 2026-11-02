@@ -13,6 +13,7 @@ before changing any public API in `src/hugin/`.
 - `src/hugin/config.py` — `SharedConfig` + `load_tool(name, builder)` + helpers
 - `src/hugin/llm.py` — `LLMConfig` + `run_prompt` (codex / claude / agy / local)
 - `src/hugin/prompts.py` — `resolve_prompt(base, language, explicit, package_dir)`
+- `src/hugin/gws.py` — `run_gws(cfg, *args)`, `list_events`, `parse_event_time`, `GwsError` / `GwsOfflineError`: the one way tools call `gws`, with `gws_bin` / `gws_config_dir` from the shared config
 - `src/hugin/init.py` — the `hugin-init` CLI
 
 ## Tests
@@ -30,4 +31,6 @@ and `tempfile.TemporaryDirectory()` rather than touching the real
 ## Status
 
 Early. The public surface (`SharedConfig`, `load_tool`, `LLMConfig`,
-`run_prompt`, `resolve_prompt`) is stable; internals are not.
+`run_prompt`, `resolve_prompt`) is stable; internals are not. The package
+`__init__` resolves those names lazily, so `import hugin.config` does not load
+`hugin.llm` or `hugin.prompts`; keep it that way.

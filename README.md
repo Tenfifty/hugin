@@ -40,6 +40,7 @@ The script never overwrites existing files unless you pass `--force`.
 src/hugin/
   config.py       SharedConfig + load_tool(name, builder)
   llm.py          LLMConfig + run_prompt() for codex/claude/agy/local
+  gws.py          run_gws() / list_events() for the Google Workspace CLI
   init.py         hugin-init CLI
 ```
 
