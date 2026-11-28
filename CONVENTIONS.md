@@ -43,9 +43,19 @@ the user override.
   meetings/
     transcripts/
     summaries/
-  projects/                     # one .md per project / account / client
+  projects/                     # one .md per project / account / client: its running log
+    <Project>.md
+    <Project>/                  # optional folder named after the project
+      <Project> - <topic>.md    # generated pages about the project
+      working_documents/        # documents agents write for it (`arbetsdokument/` when language: sv)
   agenda_templates/             # optional user override of packaged templates
 ```
+
+Only the files directly in `projects/` are projects. A folder with the same
+name as a project holds what belongs to it. Generated pages sit directly in
+that folder and start their file name with the project's name, because
+Obsidian shows file names without their folder when linking and switching.
+Working documents go one level down, so they do not mix with the pages.
 
 ## Markdown header conventions
 
