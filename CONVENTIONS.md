@@ -26,6 +26,7 @@ These live at the top level of `hugin.yaml` and may be relied on by any tool:
 | `gws_bin` | string | `gws` (Google Workspace CLI) binary on PATH |
 | `gws_config_dir` | path | `gws`'s own config dir, i.e. which Google account. When set it wins over a `GOOGLE_WORKSPACE_CLI_CONFIG_DIR` in the environment. Call `gws` through `hugin.gws.run_gws`, which applies both fields and never passes `GOOGLE_WORKSPACE_CLI_CREDENTIALS_FILE` on |
 | `archive_root` | path | Root of every tool's archive, default `~/.archive`. See "Output, archive and state" |
+| `gtd_path` | path | The GTD file whose inbox section tools write suggestions to. Unset turns the inbox off. See "The inbox" |
 
 A tool may **read** these from the merged config but must not require them
 to be present — pick sensible defaults when they're missing.
@@ -67,9 +68,43 @@ Working documents go one level down, so they do not mix with the pages.
 | Journal year | `# Journal YYYY` |
 | Meeting summary section | `## Meeting Summary` (en) / `## Mötessammanfattning` (sv); configurable |
 | Personal carve-out inside summary | `### For Me` (en) / `### För <Name>` (sv); optional |
+| GTD inbox | `## Inbox` (en) / `## Inkorg` (sv); written through `hugin.inbox` |
+| GTD dated line | a bare `` `YYYY-MM-DD` `` on a checkbox line, in any section and anywhere on the line; hugin-agenda shows the line from that day until it is ticked |
+| GTD promoted tasks | `## Soon`; the scheduling macros move lines to its top, and a new inbox is created above it |
 
 Tools that rewrite vault files must touch only their designated section and
 preserve everything around it.
+
+## The inbox
+
+A tool that finds something the user may want to do, such as a commitment made
+in a meeting or a booking with a deadline, does not put it among the user's own
+tasks. It appends a line to the inbox section of the GTD file through
+`hugin.inbox.add`, and the user moves the line or deletes it:
+
+```markdown
+## Inkorg
+- [ ] Skicka offerten till Anna `2026-12-03` [[summary-20261127-140122|möte 27/11]]
+```
+
+- The line is a checkbox, the text, an optional date in backticks and a
+  wikilink to where the suggestion came from. The link is what tells the user
+  why the line is there, so every suggestion has one.
+- New lines go last in the section. A missing section is created directly above
+  `## Soon`, or at the end of the file when there is no such heading. Nothing
+  else in the file is touched.
+- Nothing is suggested twice. Once a line is in the file it is the user's to
+  reword, move or delete, so the file cannot say what has been suggested. A
+  ledger does: `~/.hugin/inbox-ledger.jsonl` (state; `inbox.state_dir` in
+  `hugin.yaml` moves it), one JSON line per suggestion with the stable key the
+  tool derived from its source, for example `meeting:<session>:<n>`. A tool
+  that decides against a suggestion, because the user already has a line for
+  it, records the key with `hugin.inbox.mark` so it does not come back.
+- Wiping the ledger loses nothing that is in the file. Its only effect is that
+  a source processed again afterwards is suggested again.
+- The GTD file is `gtd_path` in `hugin.yaml`. A tool whose merged config has
+  the agenda section falls back to `agenda.gtd_path`. With neither set the
+  inbox is off, and `add` returns without writing.
 
 ## LLM provider naming
 
