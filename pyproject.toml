@@ -16,6 +16,7 @@ dependencies = [
 
 [project.scripts]
 hugin-init = "hugin.init:main"
+hugin-callout = "hugin.callout:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

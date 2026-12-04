@@ -106,6 +106,34 @@ tasks. It appends a line to the inbox section of the GTD file through
   the agenda section falls back to `agenda.gtd_path`. With neither set the
   inbox is off, and `add` returns without writing.
 
+## Journal callouts
+
+An unattended job (anacron, a timer, a tool's scheduled run) that has something
+for the user to see or act on prepends an Obsidian callout to the journal
+(`journal_path`), where it is seen the same day:
+
+```markdown
+> [!failure] hugin-sources — 2026-12-04 05:12
+> `hugin-garmin sync` exit 1: 401 Unauthorized
+> [Open in Claude Code](claude-cli://open?cwd=...&q=...)
+```
+
+- Write it through `hugin.callout.record_callout`, or `hugin-callout` from a
+  shell job, never with a local copy: the format and the link live in one place.
+  The one exception is a security check such as a PATH tripwire, which must not
+  depend on code in the user-writable directories it watches; it writes the
+  same format with system tools.
+- The heading is `> [!kind] Title — YYYY-MM-DD HH:MM`. A job silent on success
+  writes nothing then; a failure also goes to journald.
+- `--fix [PROMPT]` (`fix=` in Python) ends the callout with a link that opens
+  Claude Code in `vault_path` with PROMPT, the callout and its source
+  prefilled. Use it where an agent can do the work: a failure to diagnose, a
+  list to clean up. Leave it off where only the user can act (a BankID scan, a
+  setting in an app) or should judge first (a security tripwire). Claude Code
+  only prefills the prompt; nothing runs until the user presses Enter.
+- The user deletes a callout when it is dealt with; a session started from the
+  link is asked to do the same.
+
 ## LLM provider naming
 
 Tools that call coding-agent CLIs use these provider names:

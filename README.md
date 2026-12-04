@@ -42,7 +42,12 @@ src/hugin/
   llm.py          LLMConfig + run_prompt() for codex/claude/agy/local
   gws.py          run_gws() / list_events() for the Google Workspace CLI
   init.py         hugin-init CLI
+  callout.py      record_callout() + hugin-callout: callouts at the top of the journal
 ```
+
+Unattended jobs report through `hugin-callout KIND TITLE BODY [--fix [PROMPT]]`;
+`--fix` adds a link that opens Claude Code on the callout. See "Journal
+callouts" in CONVENTIONS.md.
 
 `SharedConfig` is the dataclass every `hugin-*` tool extends. `load_tool`
 reads `~/.config/hugin/hugin.yaml` + `~/.config/hugin/<tool>.yaml`,
