@@ -72,6 +72,7 @@ Working documents go one level down, so they do not mix with the pages.
 | GTD dated line | a bare `` `YYYY-MM-DD` `` on a checkbox line, in any section and anywhere on the line; hugin-agenda shows the line from that day until it is ticked |
 | GTD promoted tasks | `## Soon`; the scheduling macros move lines to its top, and a new inbox is created above it |
 | GTD dated tasks | `## Tidssatt` (sv) / `## Scheduled` (en), directly above `## Soon`: every top-level block with an unticked dated line, sorted by its earliest such date. Kept by the scheduling macros, which create it when missing; a new inbox goes above it |
+| GTD dated tasks, far ahead | `## Tidssatt senare` (sv) / `## Scheduled later` (en), anywhere: dated blocks the user puts there by hand. The macros keep a dated block there and sort the section on its own; they never move a block into it |
 
 Tools that rewrite vault files must touch only their designated section and
 preserve everything around it.
