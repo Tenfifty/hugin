@@ -72,6 +72,11 @@ class InsertLinesTests(unittest.TestCase):
             GTD.replace("## Soon\n", "## Inkorg\n- [ ] Ny\n## Soon\n"),
         )
 
+    def test_new_section_goes_above_the_dated_section(self) -> None:
+        text = "# Todo\n## Tidssatt\n- [ ] Ett `2026-12-08`\n## Soon\n- [ ] Två\n"
+        out = inbox.insert_lines(text, ["- [ ] Ny"], "sv")
+        self.assertEqual(out, text.replace("## Tidssatt\n", "## Inkorg\n- [ ] Ny\n## Tidssatt\n"))
+
     def test_new_section_goes_last_when_there_is_no_soon(self) -> None:
         out = inbox.insert_lines("# Todo\n- [ ] Ett\n\n", ["- [ ] Ny"], "en")
         self.assertEqual(out, "# Todo\n- [ ] Ett\n## Inbox\n- [ ] Ny\n")

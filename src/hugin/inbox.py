@@ -32,8 +32,10 @@ from typing import Any, Iterable
 
 INBOX_HEADING_BY_LANGUAGE = {"en": "Inbox", "sv": "Inkorg"}
 # The section the user promotes suggestions to. A new inbox is created just
-# above it, so the two sit together.
+# above it, so the two sit together; above the dated section when there is
+# one, since the scheduling macros keep that directly above Soon.
 SOON_HEADING = "Soon"
+SCHEDULED_HEADINGS = ("Tidssatt", "Scheduled")
 DEFAULT_STATE_DIR = Path.home() / ".hugin"
 LEDGER_NAME = "inbox-ledger.jsonl"
 
@@ -178,8 +180,9 @@ def _section_end(lines: list[str], start: int) -> int:
 def insert_lines(text: str, new_lines: list[str], language: str) -> str:
     """``text`` with ``new_lines`` last in the inbox section.
 
-    A missing section is created directly above ``## Soon``, or at the end of
-    the file when there is no such heading. Everything else is left as it was.
+    A missing section is created directly above ``## Tidssatt`` (``##
+    Scheduled``) or ``## Soon``, whichever comes first, or at the end of the
+    file when there is neither. Everything else is left as it was.
     """
     if not new_lines:
         return text
@@ -201,7 +204,12 @@ def insert_lines(text: str, new_lines: list[str], language: str) -> str:
         return newline.join(lines)
 
     block = [f"## {heading}", *new_lines]
-    soon = _find_heading(lines, SOON_HEADING)
+    found = [
+        at
+        for name in (*SCHEDULED_HEADINGS, SOON_HEADING)
+        if (at := _find_heading(lines, name)) is not None
+    ]
+    soon = min(found) if found else None
     if soon is not None:
         lines[soon:soon] = block
         return newline.join(lines)
